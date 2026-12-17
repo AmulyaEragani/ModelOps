@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/dist/
+artifacts/*
+!artifacts/.gitkeep
+data/*.csv
+.env
+*.db
+*.log
+k8s/secret.yaml
+*.sarif
+
+# Generated ML artifacts
+backend/artifacts/
+*.joblib
+*.pkl
+mlruns/
+mlartifacts/
+
+# Local environment and IDE files
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

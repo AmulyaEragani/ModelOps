@@ -1,0 +1,26 @@
+FROM modelops-backend:local AS trainer
+
+USER root
+
+RUN mkdir -p /data/datasets /data/artifacts && \
+    chown -R 10001:10001 /data
+
+USER 10001
+
+ENV DATASET_MODE=ai4i
+ENV ALLOW_DATA_DOWNLOAD=true
+ENV DATA_DIR=/data/datasets
+ENV MODEL_ARTIFACT_DIR=/data/artifacts
+
+RUN python -c "from pathlib import Path; from scripts.train import train_and_save; train_and_save(Path('/data/artifacts'), enable_mlflow=False)"
+
+FROM modelops-backend:local
+
+USER root
+
+COPY --from=trainer --chown=10001:10001 /data/artifacts/ /data/artifacts/
+
+ENV DATASET_MODE=ai4i
+ENV ALLOW_DATA_DOWNLOAD=false
+
+USER 10001

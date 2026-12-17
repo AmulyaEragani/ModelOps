@@ -1,0 +1,7 @@
+FROM modelops-backend:local
+
+USER root
+
+COPY --chown=10001:10001 artifacts/ /data/artifacts/
+
+USER 10001

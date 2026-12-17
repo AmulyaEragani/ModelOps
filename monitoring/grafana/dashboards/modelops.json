@@ -1,0 +1,9 @@
+{
+  "annotations":{"list":[]},"editable":true,"panels":[
+    {"type":"timeseries","title":"API request rate","targets":[{"expr":"sum(rate(modelops_api_requests_total[5m]))","legendFormat":"requests/s"}]},
+    {"type":"timeseries","title":"p95 latency","targets":[{"expr":"histogram_quantile(0.95, sum(rate(modelops_api_request_duration_seconds_bucket[5m])) by (le))","legendFormat":"seconds"}]},
+    {"type":"timeseries","title":"Error rate","targets":[{"expr":"sum(rate(modelops_api_requests_total{status=~\"5..\"}[5m])) / sum(rate(modelops_api_requests_total[5m]))","legendFormat":"5xx ratio"}]},
+    {"type":"stat","title":"Predictions","targets":[{"expr":"sum(modelops_predictions_total)","legendFormat":"predictions"}]},
+    {"type":"stat","title":"Availability","targets":[{"expr":"modelops_ready","legendFormat":"ready"}]}
+  ],"schemaVersion":39,"title":"ModelOps API","version":1
+}
