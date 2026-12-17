@@ -1,6 +1,6 @@
 ﻿# ModelOps — Automated ML Deployment and Monitoring Platform
 
-ModelOps is a local-first portfolio project for training, tracking, serving, testing, deploying, and monitoring a predictive-maintenance classifier. It runs on Windows with PowerShell and Docker Desktop; no cloud account or paid service is required.
+ModelOps is a local-first project for training, tracking, serving, testing, deploying, and monitoring a predictive-maintenance classifier. It runs on Windows with PowerShell and Docker Desktop; no cloud account or paid service is required.
 
 ## Architecture
 
